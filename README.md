@@ -55,6 +55,10 @@ anything. If `hr-reports-db` was already created, remove it first
 (`docker rm -f hr-reports-db`) so the new port takes effect. To start over with fresh
 sample data: `docker rm -f hr-reports-db`.
 
+The HR Reports scenarios share that container — they use the same database. If it will
+not start (for example, after deleting the folder it was first created from), remove it
+the same way and run the check script again.
+
 ## Grading
 
 Every push runs the `Grade` workflow and writes a scorecard to the run summary. A work

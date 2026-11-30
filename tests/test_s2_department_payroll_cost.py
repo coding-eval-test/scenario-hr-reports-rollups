@@ -40,11 +40,11 @@ def test_each_pay_run_gets_its_own_rows_earliest_first(db):
         employee(1, "Ada", "Okafor", "2019-04-01"),
         employee(3, "Cara", "Nguyen", "2023-02-20", department_id=20),
     ])
-    db.insert("pay_runs", [pay_run(6, "2026-03-31"), pay_run(5, "2026-03-13")])
+    db.insert("pay_runs", [pay_run(5, "2026-03-31"), pay_run(6, "2026-03-13")])
     db.insert("pay_items", [
-        pay_item(201, 6, 1, "BASE", "4100.00"),
-        pay_item(202, 5, 1, "BASE", "4000.00"),
-        pay_item(203, 5, 3, "BASE", "3000.00"),
+        pay_item(201, 5, 1, "BASE", "4100.00"),
+        pay_item(202, 6, 1, "BASE", "4000.00"),
+        pay_item(203, 6, 3, "BASE", "3000.00"),
     ])
 
     assert_report(
@@ -86,12 +86,14 @@ def test_deductions_are_not_gross_and_do_not_make_someone_paid(db):
     db.insert("employees", [
         employee(1, "Ada", "Okafor", "2019-04-01"),
         employee(2, "Ben", "Silva", "2022-08-15"),
+        employee(3, "Cara", "Nguyen", "2023-02-20", department_id=20),
     ])
     db.insert("pay_runs", [pay_run(6, "2026-03-31")])
     db.insert("pay_items", [
         pay_item(401, 6, 1, "BASE", "4000.00"),
         pay_item(402, 6, 1, "DEDUCTION", "300.00"),
         pay_item(403, 6, 2, "DEDUCTION", "50.00"),
+        pay_item(404, 6, 3, "DEDUCTION", "75.00"),
     ])
 
     assert_report(

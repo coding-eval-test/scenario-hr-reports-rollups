@@ -104,9 +104,9 @@ def test_someone_with_no_department_is_listed_with_no_department_and_no_city(db)
 def test_ordered_by_employee_then_by_pay_item(db):
     reference_data(db)
     db.insert("employees", [
-        employee(1, "Ada", "Okafor", "2019-04-01"),
+        employee(1, "Cara", "Nguyen", "2019-04-01"),
         employee(2, "Ben", "Silva", "2022-08-15"),
-        employee(3, "Cara", "Nguyen", "2023-02-20", department_id=20),
+        employee(3, "Ada", "Okafor", "2023-02-20", department_id=20),
     ])
     db.insert("pay_runs", [pay_run(6, "2026-03-31")])
     db.insert("pay_items", [
@@ -120,10 +120,10 @@ def test_ordered_by_employee_then_by_pay_item(db):
         db.run("pay_slip_lines"),
         columns=COLUMNS,
         rows=[
-            (503, 1, "Ada Okafor", "Engineering", "Austin", "BASE", money("4000.00")),
+            (503, 1, "Cara Nguyen", "Engineering", "Austin", "BASE", money("4000.00")),
             (502, 2, "Ben Silva", "Engineering", "Austin", "OVERTIME", money("90.00")),
             (504, 2, "Ben Silva", "Engineering", "Austin", "BASE", money("3500.00")),
-            (501, 3, "Cara Nguyen", "Finance", "Toronto", "BASE", money("3000.00")),
+            (501, 3, "Ada Okafor", "Finance", "Toronto", "BASE", money("3000.00")),
         ],
         ordered=True,
     )

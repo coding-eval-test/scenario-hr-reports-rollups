@@ -10,17 +10,19 @@ COLUMNS = ["employee_id", "employee_name", "overtime_runs", "overtime_total"]
 
 
 def _people_and_runs(db):
-    """Four people; three pay runs inside Q1 2026, one before it and one after."""
+    """Four people; three pay runs inside Q1 2026, one of them on its first day; two before
+    it, one of those in the first quarter of 2025; and one after."""
     reference_data(db)
     db.insert("employees", [
         employee(1, "Ada", "Okafor", "2019-04-01"),
         employee(2, "Ben", "Silva", "2022-08-15"),
         employee(3, "Cara", "Nguyen", "2023-02-20", department_id=20),
-        employee(4, "Dev", "Patel", "2024-01-22", department_id=None),
+        employee(4, "Abe", "Patel", "2024-01-22", department_id=None),
     ])
     db.insert("pay_runs", [
+        pay_run(9, "2025-03-13"),
         pay_run(8, "2025-12-31"),
-        pay_run(1, "2026-01-15"),
+        pay_run(1, "2026-01-01"),
         pay_run(5, "2026-03-13"),
         pay_run(6, "2026-03-31"),
         pay_run(7, "2026-04-15"),
@@ -108,6 +110,8 @@ def test_pay_runs_outside_the_first_quarter_of_2026_do_not_count(db):
         pay_item(505, 1, 2, "OVERTIME", "300.00"),
         pay_item(506, 6, 2, "OVERTIME", "300.00"),
         pay_item(507, 7, 2, "OVERTIME", "400.00"),
+        pay_item(508, 9, 4, "OVERTIME", "300.00"),
+        pay_item(509, 5, 4, "OVERTIME", "300.00"),
     ])
 
     assert_report(
@@ -138,7 +142,7 @@ def test_two_lines_in_one_pay_run_are_one_run_and_the_biggest_total_comes_first(
         rows=[
             (3, "Cara Nguyen", 2, money("700.00")),
             (2, "Ben Silva", 2, money("600.00")),
-            (4, "Dev Patel", 2, money("600.00")),
+            (4, "Abe Patel", 2, money("600.00")),
         ],
         ordered=True,
     )
